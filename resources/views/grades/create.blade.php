@@ -1,5 +1,5 @@
 <div class="modal fade" id="addGrade" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header d-flex justify-content-between align-items-center">
                 <h1 class="modal-title fs-5" id="exampleModalLabel">{{ __('grade.add_grade') }}</h1>
@@ -37,9 +37,10 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ __('public.close') }}</button>
-                    <button type="submit" class="btn btn-primary">{{ __('public.add') }}</button>
+                    <button type="submit" class="btn btn-success">{{ __('public.add') }}</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
+

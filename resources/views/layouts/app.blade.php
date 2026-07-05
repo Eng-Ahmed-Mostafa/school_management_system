@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{{ config('app.name') }}</title>
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    <link rel="stylesheet" href="{{ asset('assets/css/all.min.css') }}">
     <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet" />
     <style>
         .announce-row {
@@ -178,7 +179,7 @@
     <main class="main-content">
         {{ $slot }}
     </main>
-
+    @stack('scripts')
 </body>
 
 </html>

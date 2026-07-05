@@ -24,7 +24,7 @@ class GradeController extends Controller
      */
     public function store(GradesRequest $request)
     {
-        if(Grade::where('name->ar', $request->name_ar)->orWhere('name->en', $request->name_en)->exists()) {
+        if (Grade::where('name->ar', $request->name_ar)->orWhere('name->en', $request->name_en)->exists()) {
             flash()->error(__('grade.grade_exists'), ['title' => __('public.error')]);
 
             return redirect()->back()->withInput();
@@ -50,13 +50,12 @@ class GradeController extends Controller
         }
     }
 
-
     /**
      * Update the specified resource in storage.
      */
     public function update(GradesRequest $request, string $id)
     {
-        if(Grade::where('name->ar', $request->name_ar)->orWhere('name->en', $request->name_en)->where('id', '!=', $id)->exists()) {
+        if (Grade::where('name->ar', $request->name_ar)->orWhere('name->en', $request->name_en)->where('id', '!=', $id)->exists()) {
             flash()->error(__('grade.grade_exists'), ['title' => __('public.error')]);
 
             return redirect()->back()->withInput();
@@ -97,6 +96,13 @@ class GradeController extends Controller
 
             return redirect()->route('grades.index');
         } catch (\Exception $e) {
+            if ($e->getCode() == 23000) {
+                flash()->error(__('public.cannot_delete_item_has_children'),
+                    ['title' => __('public.error')]
+                );
+
+                return redirect()->back();
+            }
             flash()->error($e->getMessage(), ['title' => __('public.error')]);
 
             return redirect()->back();
@@ -115,5 +121,18 @@ class GradeController extends Controller
             ->paginate(10);
 
         return view('grades.index', compact('grades'));
+    }
+
+    public function getLevels(Grade $grade)
+    {
+        $levels = $grade->levels()->get();
+        $levels->transform(function ($level) {
+            return [
+                'id' => $level->id,
+                'level_name' => $level->getNameTranslate(),
+            ];
+        });
+
+        return response()->json($levels);
     }
 }

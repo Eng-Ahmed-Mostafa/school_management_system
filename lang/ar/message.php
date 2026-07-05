@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'dashboard' => 'لوحة القيادة',
+    'dashboard' => 'لوحة التحكم',
     'welcome' => 'مرحبا',
     'login' => 'تسجيل الدخول',
     'logout' => 'تسجيل الخروج',
@@ -11,6 +11,6 @@ return [
     'password' => 'كلمة المرور',
     'confirm_password' => 'تأكيد كلمة المرور',
     'thank_you' => 'شكرا لك',
-    'grades' => 'المراحل الدراسية',
-    'grades_list' => 'قائمة المراحل الدراسية',
+    'grades' => 'الدرجات',
+    'grades_list' => 'قائمة الدرجات',
 ];

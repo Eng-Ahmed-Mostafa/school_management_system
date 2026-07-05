@@ -22,4 +22,17 @@ class Grade extends Model
         return $value[$locale] ?? null;
     }
 
+
+    /**
+     * Relationships
+     */
+    public function levels()
+    {
+        return $this->hasMany(Level::class);
+    }
+
+    public function classrooms()
+    {
+        return $this->hasMany(Classroom::class);
+    }
 }

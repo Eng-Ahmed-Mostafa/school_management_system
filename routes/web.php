@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Classrooms\ClassroomController;
+use App\Http\Controllers\Levels\LevelController;
 use App\Http\Controllers\Grades\GradeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -18,8 +20,20 @@ Route::group([
         return view('dashboard');
     })->name('dashboard');
 
+    // Grades routes
+    Route::get('grades/{grade}/levels', [GradeController::class, 'getLevels'])->name('grades.levels');
     Route::apiResource('grades', GradeController::class)->except(['show']);
     Route::get('grades/search', [GradeController::class, 'search'])->name('grades.search');
+
+    // Levels routes
+    Route::get('levels/search', [LevelController::class, 'search'])->name('levels.search');
+    Route::delete('levels/delete-all-selected', [LevelController::class, 'deleteAllSelected'])->name('levels.deleteAllSelected');
+    Route::resource('levels', LevelController::class)->except(['show']);
+
+    // Classrooms routes
+    Route::get('classrooms/search', [ClassroomController::class, 'search'])->name('classrooms.search');
+    Route::delete('classrooms/delete-all-selected', [ClassroomController::class, 'deleteAllSelected'])->name('classrooms.deleteAllSelected');
+    Route::resource('classrooms', ClassroomController::class)->except(['show']);
 });
 
 Route::middleware('auth')->group(function () {

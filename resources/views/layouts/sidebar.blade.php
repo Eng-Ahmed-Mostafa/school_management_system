@@ -8,7 +8,7 @@
         <a href="{{ LaravelLocalization::localizeUrl('/dashboard') }}" class="sidebar-link active"><i
                 class="bi bi-grid-1x2-fill"></i> {{ __('message.dashboard') }} <i
                 class="bi bi-chevron-right arrow"></i></a>
-
+        {{-- Grade  --}}
         <div class="accordion" id="sidebarAccordion">
             <div class="accordion-item">
 
@@ -16,7 +16,7 @@
                     data-bs-target="#gradesMenu">
 
                     <i class="bi bi-person-lines-fill"></i>
-                    <span>{{ __('message.grades') }}</span>
+                    <span>{{ __('grade.grades') }}</span>
 
                 </button>
 
@@ -25,7 +25,7 @@
                     <ul>
                         <li>
                             <a href="{{ route('grades.index') }}">
-                                {{ __('message.grades_list') }}
+                                {{ __('grade.list_grades') }}
                             </a>
                         </li>
                     </ul>
@@ -34,8 +34,58 @@
 
             </div>
         </div>
+        {{-- Level  --}}
+        <div class="accordion" id="sidebarAccordion">
+            <div class="accordion-item">
 
-        <a href="" class="sidebar-link"><i class="bi bi-person-lines-fill"></i> Student Affairs</a>
+                <button class="accordion-button collapsed sidebar-link" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#levelsMenu">
+
+                    <i class="bi bi-person-lines-fill"></i>
+                    <span>{{ __('level.levels') }}</span>
+
+                </button>
+
+                <div id="levelsMenu" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
+
+                    <ul>
+                        <li>
+                            <a href="{{ route('levels.index') }}">
+                                {{ __('level.list_levels') }}
+                            </a>
+                        </li>
+                    </ul>
+
+                </div>
+
+            </div>
+        </div>
+        {{-- Classroom  --}}
+        <div class="accordion" id="sidebarAccordion">
+            <div class="accordion-item">
+
+                <button class="accordion-button collapsed sidebar-link" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#classroomsMenu">
+
+                    <i class="bi bi-person-lines-fill"></i>
+                    <span>{{ __('classroom.classrooms') }}</span>
+
+                </button>
+
+                <div id="classroomsMenu" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
+
+                    <ul>
+                        <li>
+                            <a href="{{ route('classrooms.index') }}">
+                                {{ __('classroom.list_classrooms') }}
+                            </a>
+                        </li>
+                    </ul>
+
+                </div>
+
+            </div>
+        </div>
         <a href="finance.html" class="sidebar-link"><i class="bi bi-journal-bookmark-fill"></i> Finance</a>
         <a href="parent-portal.html" class="sidebar-link"><i class="bi bi-people-fill"></i> Parent Portal</a>
         <a href="teacher-portal.html" class="sidebar-link"><i class="bi bi-person-video2"></i> Teacher Portal</a>
