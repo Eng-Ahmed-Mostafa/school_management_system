@@ -29,6 +29,15 @@ class ClassroomController extends Controller
         try {
             $validated = $request->validated();
 
+            if (Classroom::where(function ($query) use ($validated) {
+                $query->where('classroom_name->ar', $validated['name_ar'])
+                    ->orWhere('classroom_name->en', $validated['name_en']);
+                })
+                ->where('grade_id', $validated['grade_id'])
+                ->where('level_id', $validated['level_id'])
+                ->exists()) {
+                throw new \Exception(__('classroom.classroom_exists'));
+            }
             $classroom = new Classroom;
             $classroom->classroom_name = json_encode([
                 'ar' => $request['name_ar'],
@@ -53,7 +62,16 @@ class ClassroomController extends Controller
     {
         try {
             $validated = $request->validated();
-
+            if (Classroom::where('id', '!=', $id)
+                ->where(function ($query) use ($validated) {
+                    $query->where('classroom_name->ar', $validated['name_ar'])
+                        ->orWhere('classroom_name->en', $validated['name_en'])
+                        ->where('grade_id', $validated['grade_id'])
+                        ->where('level_id', $validated['level_id']);
+                })->exists()) {
+                flash()->error(__('classroom.classroom_exists'), ['title' => __('public.error')]);
+                return redirect()->back()->withInput();
+            }
             $classroom = Classroom::findOrFail($id);
             $classroom->classroom_name = json_encode([
                 'ar' => $validated['name_ar'],

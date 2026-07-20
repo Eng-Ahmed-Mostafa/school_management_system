@@ -166,6 +166,8 @@
             border-radius: 3px;
         }
     </style>
+    @livewireStyles
+    @stack('styles')
 </head>
 
 <body >
@@ -180,6 +182,7 @@
         {{ $slot }}
     </main>
     @stack('scripts')
+    @livewireScripts
 </body>
 
 </html>

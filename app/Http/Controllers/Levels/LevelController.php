@@ -30,7 +30,7 @@ class LevelController extends Controller
             $validated = $request->validated();
 
             foreach ($validated['level'] as $levelData) {
-                if (Level::where('level_name->ar', $levelData['name_ar'])->orWhere('level_name->en', $levelData['name_en'])->exists()) {
+                if (Level::where('level_name->ar', $levelData['name_ar'])->orWhere('level_name->en', $levelData['name_en'])->exists() && Level::where('grade_id', $levelData['grade_id'])->exists()) {
                     flash()->error(__('level.level_exists'), ['title' => __('public.error')]);
                     return redirect()->back()->withInput();
                 }
@@ -65,12 +65,12 @@ class LevelController extends Controller
             $validated = $request->validated();
 
             if (Level::where('id', '!=', $id)
-                ->where(function ($query) use ($request) {
-                    $query->where('level_name->ar', $request->name_ar)
-                        ->orWhere('level_name->en', $request->name_en);
+                ->where(function ($query) use ($validated) {
+                    $query->where('level_name->ar', $validated['name_ar'])
+                        ->orWhere('level_name->en', $validated['name_en'])
+                        ->where('grade_id', $validated['grade_id']);
                 })->exists()) {
-                flash()->error(__('level.level_exists'), ['title' => __('public.error')]);
-                return redirect()->back()->withInput();
+                throw new \Exception(__('level.level_exists'));
             }
 
             $level->level_name = json_encode([

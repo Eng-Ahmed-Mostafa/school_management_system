@@ -25,6 +25,7 @@ return [
     'added' => 'Added successfully',
     'created' => 'Created successfully',
     'updated' => 'Updated successfully',
+    'show' => 'Show',
     'deleted' => 'Deleted successfully',
     'created_at' => 'Created At',
     'add_more' => 'Add More',
