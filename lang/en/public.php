@@ -38,4 +38,7 @@ return [
     'active' => 'Active',
     'inactive' => 'Inactive',
     'no_data_found' => 'No data found',
+    'cancel' => 'Cancel',
+    'back' => 'Back',
+    'email' => 'Email'
 ];

@@ -21,6 +21,8 @@ class DatabaseSeeder extends Seeder
             BloodSeeder::class,
             NationalitieSeeder::class,
             ReligionSeeder::class,
+            SpecializationSeeder::class,
+            GenderSeeder::class
         ]);
     }
 }

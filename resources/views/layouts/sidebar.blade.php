@@ -112,6 +112,32 @@
 
             </div>
         </div>
+        {{-- Teacher  --}}
+        <div class="accordion" id="sidebarAccordion">
+            <div class="accordion-item">
+
+                <button class="accordion-button collapsed sidebar-link" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#teachersMenu">
+
+                    <i class="bi bi-person-lines-fill"></i>
+                    <span>{{ __('teacher.my_teachers') }}</span>
+
+                </button>
+
+                <div id="teachersMenu" class="accordion-collapse collapse" data-bs-parent="#sidebarAccordion">
+
+                    <ul>
+                        <li>
+                            <a href="{{ route('teachers.index') }}">
+                                {{ __('teacher.list_my_teachers') }}
+                            </a>
+                        </li>
+                    </ul>
+
+                </div>
+
+            </div>
+        </div>
         <a href="finance.html" class="sidebar-link"><i class="bi bi-journal-bookmark-fill"></i> Finance</a>
         <a href="parent-portal.html" class="sidebar-link"><i class="bi bi-people-fill"></i> Parent Portal</a>
         <a href="teacher-portal.html" class="sidebar-link"><i class="bi bi-person-video2"></i> Teacher Portal</a>

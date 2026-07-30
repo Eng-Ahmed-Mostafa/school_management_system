@@ -4,6 +4,7 @@ use App\Http\Controllers\Classrooms\ClassroomController;
 use App\Http\Controllers\Levels\LevelController;
 use App\Http\Controllers\Grades\GradeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Teacher\TeacherController;
 use App\Livewire\Parent\Index;
 use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
@@ -38,6 +39,11 @@ Route::group([
 
     // My Parents routes
     Route::get('my-parents', Index::class)->name('my-parents');
+
+    // Teachers routes
+    Route::get('teachers/search', [TeacherController::class, 'search'])->name('teachers.search');
+    Route::delete('teachers/delete-all-selected', [TeacherController::class, 'deleteAllSelected'])->name('teachers.deleteAllSelected');
+    Route::resource('teachers', TeacherController::class);
 });
 
 Route::middleware('auth')->group(function () {
