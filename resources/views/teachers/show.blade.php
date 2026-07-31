@@ -43,5 +43,20 @@
             <span class="teacher-details-label">{{ __('teacher.gender') }}:</span>
             <span class="teacher-details-value">{{ $teacher->gender->getNameTranslate() }}</span>
         </div>
+
+        <div class="teacher-details-item">
+            <span class="teacher-details-label">{{ __('teacher.classrooms') }}:</span>
+            <span class="teacher-details-value">
+                @if ($classrooms->isEmpty())
+                    {{ __('public.no_data_found') }}
+                @else
+                    <ul>
+                        @foreach ($classrooms as $classroom)
+                            <li>{{ $classroom->getNameTranslate() }}</li>
+                        @endforeach
+                    </ul>
+                @endif
+            </span>
+        </div>
     </div>
 </x-app-layout>

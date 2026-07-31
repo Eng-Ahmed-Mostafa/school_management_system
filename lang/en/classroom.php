@@ -18,4 +18,5 @@ return [
     'select_level' => 'Select Level',
     'select_grade' => 'Select Grade',
     'select_status' => 'Select Status',
+    'teachers' => 'Teachers',
 ];

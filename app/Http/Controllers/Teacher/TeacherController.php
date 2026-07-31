@@ -62,7 +62,8 @@ class TeacherController extends Controller
     {
         try {
             $teacher = $this->teacherInterface->getTeacherById($id);
-            return view('teachers.show', compact('teacher'));
+            $classrooms = $teacher->classrooms()->get();
+            return view('teachers.show', compact('teacher', 'classrooms'));
         } catch (\Exception $e) {
             return redirect()->back()->with('error', __('teacher.teacher_not_found'));
         }

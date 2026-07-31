@@ -18,4 +18,5 @@ return [
     'select_level' => 'اختر المستوى',
     'select_grade' => 'اختر الصف',
     'select_status' => 'اختر الحالة',
+    'teachers' => 'المعلمين',
 ];

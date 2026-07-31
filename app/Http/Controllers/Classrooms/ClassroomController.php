@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\ClassroomRequest;
 use App\Models\Classroom;
 use App\Models\Grade;
+use App\Models\Teacher;
 use Illuminate\Http\Request;
 
 use function Pest\Laravel\json;
@@ -18,7 +19,8 @@ class ClassroomController extends Controller
     public function index()
     {
         $grades = Grade::with(['levels', 'classrooms'])->get();
-        return view('classrooms.index', compact('grades'));
+        $teachers = Teacher::all();
+        return view('classrooms.index', compact('grades', 'teachers'));
     }
 
     /**
@@ -47,6 +49,7 @@ class ClassroomController extends Controller
             $classroom->level_id = $request['level_id'];
             $classroom->status = $request['status'];
             $classroom->save();
+            $classroom->teachers()->attach($request->input('teachers', []));
             flash()->success(__('public.added'), ['title' => __('public.success')]);
             return redirect()->route('classrooms.index');
         } catch (\Exception $e) {
@@ -81,6 +84,7 @@ class ClassroomController extends Controller
             $classroom->level_id = $validated['level_id'];
             $classroom->status = $validated['status'];
             $classroom->save();
+            $classroom->teachers()->sync($request->input('teachers', []));
 
             flash()->success(__('public.updated'), ['title' => __('public.success')]);
             return redirect()->route('classrooms.index');
@@ -97,6 +101,7 @@ class ClassroomController extends Controller
     {
         try {
             $classroom = Classroom::findOrFail($id);
+            $classroom->teachers()->detach();
             $classroom->delete();
 
             flash()->success(__('public.deleted'), ['title' => __('public.success')]);
@@ -117,7 +122,10 @@ class ClassroomController extends Controller
         }
 
         try {
-            Classroom::whereIn('id', $classroomIds)->delete();
+            Classroom::whereIn('id', $classroomIds)->get()->each(function ($classroom) {
+                $classroom->teachers()->detach();
+                $classroom->delete();
+            });
 
             flash()->success(__('public.deleted'), ['title' => __('public.success')]);
             return redirect()->route('classrooms.index');
@@ -140,6 +148,8 @@ class ClassroomController extends Controller
                 ->orderBy($orderBy, $orderDirection);
         }])->get();
 
-        return view('classrooms.index', compact('grades'));
+        $teachers = Teacher::all();
+
+        return view('classrooms.index', compact('grades', 'teachers'));
     }
 }

@@ -50,6 +50,18 @@
                                 </select>
                             </div>
                         </div>
+
+                        {{-- select teachers --}}
+                        <div class="col-md-12 mb-3">
+                            <div>
+                                <label for="teachers" class="form-label">{{ __('classroom.teachers') }}</label>
+                                <select class="form-select" id="teachers" name="teachers[]" multiple required>
+                                    @foreach ($teachers as $teacher)
+                                        <option value="{{ $teacher->id }}">{{ $teacher->getNameTranslate() }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">

@@ -35,4 +35,9 @@ class Teacher extends Model
 
         return $name[$locale] ?? $name['en'] ?? $name['ar'] ?? null;
     }
+
+    public function classrooms()
+    {
+        return $this->belongsToMany(Classroom::class, 'classroom_teacher');
+    }
 }
