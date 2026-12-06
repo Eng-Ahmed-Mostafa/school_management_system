@@ -1,58 +1,61 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# School management system
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel + Livewire administration panel for a school, in Arabic and English: grades, levels and classrooms, teachers with their reference data, and a parents module, all behind localized and authenticated routes.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Bilingual UI (Arabic / English)** - `mcamara/laravel-localization` puts the locale in the URL (`/en/grades`, `/ar/grades`), and `lang/ar` + `lang/en` hold the validation and flash messages for both languages.
+- **School structure** - grades, levels (each belonging to a grade) and classrooms, each with index, create, edit and delete plus server-side search; levels and classrooms also support bulk delete of selected rows.
+- **Teachers** - full CRUD with specialization, gender, blood type, nationality and religion reference tables, plus a many-to-many relation between teachers and classrooms.
+- **Parents** - a Livewire component (`app/Livewire/Parent/Index.php`) that handles the listing with search, sorting and pagination, and a multi-step add/edit form with photo upload and validation, without leaving the page.
+- **Repository pattern** - teachers are read and written through `TeacherInterface`, bound to `TeacherRepositorieInterface` in `RepoServiceProvider`, so the controller never touches Eloquent directly.
+- **Form requests** - validation rules live in `app/Http/Requests` for grades, levels, classrooms and teachers.
+- **Flash messages** - `php-flasher` for success and error toasts, translated per locale.
+- **Authentication** - Laravel Breeze: registration, login, email verification, password reset and profile management; every application route sits behind `auth` and `verified`.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| | |
+|---|---|
+| Language | PHP 8.3+ |
+| Framework | Laravel 13 (`laravel/framework ^13.8`) |
+| Components | Livewire 4.3, Blade |
+| Localization | `mcamara/laravel-localization` 2.4 |
+| Notifications | `php-flasher/flasher-laravel` 2.6 |
+| Front end | Bootstrap 5, Tailwind CSS 3, Alpine.js, Sass, Vite 8 |
+| Tests | Pest 4 |
 
-## Learning Laravel
+## Routes
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Route | Purpose |
+|---|---|
+| `/` | redirects to the dashboard |
+| `/{locale}/dashboard` | dashboard |
+| `/{locale}/grades` + create/edit/delete | grades |
+| `/{locale}/grades/search`, `/{locale}/grades/{grade}/levels` | grade search, levels of a grade |
+| `/{locale}/levels` + create/edit/delete, `/search`, bulk delete | levels |
+| `/{locale}/classrooms` + create/edit/delete, `/search`, bulk delete | classrooms |
+| `/{locale}/teachers` + create/edit/delete, `/search`, bulk delete | teachers |
+| `/{locale}/my-parents` | parents (Livewire) |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Running locally
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/Eng-Ahmed-Mostafa/school_management_system.git
+cd school_management_system
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+npm install && npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+`.env.example` uses SQLite, so no database server is needed. Register a user from `/register` and verify the email (or set `MAIL_MAILER=log` and read the verification link from `storage/logs/laravel.log`) to reach the dashboard. Set `APP_LOCALE` to `ar` or `en` for the default language; the URL prefix always wins.
 
-## Contributing
+## What the project demonstrates
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Localized routing and translations instead of a single-language admin panel.
+- Livewire for a stateful multi-step form with file uploads, search, sorting and pagination in one component.
+- Repository pattern with dependency injection, so controllers depend on an interface.
+- Bulk operations and server-side search built on top of standard resource controllers.
